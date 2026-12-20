@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitForge | Habit Tracker</title>
+
+<style>
+:root {
+    --blue: #1749d1;
+    --blue-dark: #1039a8;
+    --background: #f4f6fb;
+    --white: #ffffff;
+    --text: #172033;
+    --muted: #7b8497;
+    --border: #e5e9f2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: 25px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.date {
+    font-weight: bold;
+    color: var(--muted);
+}
+
+h2 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.stat-number span {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.progress-track {
+    height: 9px;
+    background: #e9edf5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--blue);
+    width: 0%;
+    transition: width 0.25s;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.habit-card {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+}
+
+th, td {
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+th:first-child,
+td:first-child {
+    text-align: left;
+}
+
+.habit-name {
+    font-weight: 600;
+}
+
+.habit-points {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-weight: 600;
+}
+
+.primary-button {
+    background: var(--blue);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--blue-dark);
+}
+
+.add-habit {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.add-habit input {
+    min-width: 0;
+    flex: 1;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.weekly-bars {
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    height: 150px;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.bar-container {
+    flex: 1;
+    text-align: center;
+}
+
+.bar {
+    width: 100%;
+    max-width: 35px;
+    margin: auto;
+    background: var(--blue);
+    border-radius: 5px 5px 0 0;
+    min-height: 3px;
+    transition: height 0.25s;
+}
+
+.bar-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+.notes {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.section {
+    margin-bottom: 20px;
+}
+
+.small-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+@media(max-width: 850px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 13px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-number {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div>
+        <div class="logo">HABIT<span>FORGE</span></div>
+        <div class="subtitle">BUILD BETTER. EVERY DAY.</div>
+    </div>
+    <div class="date" id="currentDate"></div>
+</header>
+
+<div class="dashboard">
+
+    <div class="card">
+        <div class="stat-label">OVERALL COMPLETION</div>
+        <div class="stat-number" id="completion">0%</div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">HABITS COMPLETED TODAY</div>
+        <div class="stat-number" id="completedToday">0 <span>/ 0</span></div>
+        <div class="small-label">Daily completion count</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">TOTAL POINTS EARNED</div>
+        <div class="stat-number" id="totalPoints">0</div>
+        <div class="small-label">Based on completed habits</div>
+    </div>
+
+</div>
+
+<div class="main-grid">
+
+    <div>
+
+        <div class="card habit-card section">
+            <h2>DAILY HABIT TRACKER</h2>
+
+            <table>
+                <thead>
+                    <tr id="tableHeaders">
+                        <th>HABIT</th>
+                        <th>POINTS</th>
+                    </tr>
+                </thead>
+                <tbody id="habitTable"></tbody>
+            </table>
+
+            <div class="add-habit">
+                <input id="newHabit" type="text"
+                    placeholder="Enter a new habit...">
+                <button class="primary-button"
+                    onclick="addHabit()">+ Add</button>
+            </div>
+        </div>
+
+        <div class="card section">
+            <h2>WEEKLY PROGRESS</h2>
+            <div class="weekly-bars" id="weeklyBars"></div>
+        </div>
+
+    </div>
+
+    <div>
+
+        <div class="card section">
+            <h2>COMPLETION OVERVIEW</h2>
+            <div class="stat-number" id="overview">0%</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="overviewBar"></div>
+            </div>
+            <div class="small-label" id="remaining">0 habits remaining</div>
+        </div>
+
+        <div class="card section">
+            <h2>PERSONAL NOTES</h2>
+            <textarea class="notes" id="notes"
+                placeholder="Write reminders, goals, or thoughts..."></textarea>
+            <div class="small-label">Notes save automatically.</div>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<script>
+
+// ========================================
+// HABIT DATA
+// ========================================
+
+let habits = JSON.parse(
+    localStorage.getItem("habits")
+) || [
+    { name: "Wake up at 6 AM", points: 30 },
+    { name: "No snoozing", points: 30 },
+    { name: "Drink 3L Water", points: 30 },
+    { name: "Gym Workout", points: 20 },
+    { name: "Stretching", points: 30 },
+    { name: "Read 10 Pages", points: 30 },
+    { name: "Meditation", points: 30 },
+    { name: "Walk 7K Steps", points: 25 },
+    { name: "Skincare Routine", points: 30 },
+    { name: "Limit Social Media", points: 30 }
+];
+
+let records = JSON.parse(
+    localStorage.getItem("habitRecords")
+) || {};
+
+const today = new Date();
+
+function dateKey(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+}
+
+function saveData() {
+    localStorage.setItem("habits", JSON.stringify(habits));
+    localStorage.setItem("habitRecords", JSON.stringify(records));
+}
+
+// ========================================
+// DATE DISPLAY
+// ========================================
+
+document.getElementById("currentDate").textContent =
+    today.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+
+// Get Monday of the current week
+function getMonday(date) {
+    let d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    let day = d.getDay();
+    d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+    return d;
+}
+
+// ========================================
+// RENDER HABIT TABLE
+// ========================================
+
+function renderTable() {
+    const header = document.getElementById("tableHeaders");
+    const body = document.getElementById("habitTable");
+
+    header.innerHTML = "<th>HABIT</th><th>POINTS</th>";
+
+    const monday = getMonday(today);
+
+    for (let i = 0; i < 7; i++) {
+        let date = new Date(monday);
+        date.setDate(monday.getDate() + i);
+
+        let dayName = date.toLocaleDateString("en-US", {
+            weekday: "short"
+        });
+
+        header.innerHTML += `<th>${dayName}<br>${date.getDate()}</th>`;
+    }
+
+    body.innerHTML = "";
+
+    habits.forEach((habit, index) => {
+        let row = document.createElement("tr");
+
+        let name = document.createElement("td");
+        name.className = "habit-name";
+        name.textContent = habit.name;
+
+        let points = document.createElement("td");
+        points.className = "habit-points";
+        points.textContent = habit.points;
+
+        row.appendChild(name);
+        row.appendChild(points);
+
+        for (let i = 0; i < 7; i++) {
+            let date = new Date(monday);
+            date.setDate(monday.getDate() + i);
+
+            let key = dateKey(date);
+            let checked = records[key]?.[index] || false;
+
+            let cell = document.createElement("td");
+            let checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+            checkbox.checked = checked;
+
+            checkbox.addEventListener("change", () => {
+                if (!records[key]) records[key] = {};
+
+                records[key][index] = checkbox.checked;
+
+                saveData();
+                updateDashboard();
+            });
+
+            cell.appendChild(checkbox);
+            row.appendChild(cell);
+        }
+
+        body.appendChild(row);
+    });
+}
+
+// ========================================
+// DASHBOARD CALCULATIONS
+// ========================================
+
+function updateDashboard() {
+    const key = dateKey(today);
+    const todayRecords = records[key] || {};
+
+    let completed = 0;
+    let totalPoints = 0;
+    let possiblePoints = 0;
+
+    habits.forEach((habit, index) => {
+        possiblePoints += Number(habit.points);
+
+        if (todayRecords[index]) {
+            completed++;
+            totalPoints += Number(habit.points);
+        }
+    });
+
+    let percentage = habits.length
+        ? Math.round((completed / habits.length) * 100)
+        : 0;
+
+    document.getElementById("completion").textContent =
+        percentage + "%";
+
+    document.getElementById("completedToday").innerHTML =
+        `${completed} <span>/ ${habits.length}</span>`;
+
+    document.getElementById("totalPoints").textContent =
+        totalPoints;
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("overview").textContent =
+        percentage + "%";
+
+    document.getElementById("overviewBar").style.width =
+        percentage + "%";
+
+    document.getElementById("remaining").textContent =
+        `${habits.length - completed} habits remaining`;
+
+    renderWeeklyProgress();
+}
+
+// ========================================
+// WEEKLY PROGRESS
+// ========================================
+
+function renderWeeklyProgress() {
+    const container = document.getElementById("weeklyBars");
+    container.innerHTML = "";
+
+    const monday = getMonday(today);
+
+    for (let i = 0; i < 7; i++) {
+        let date = new Date(monday);
+        date.setDate(monday.getDate() + i);
+
+        let key = dateKey(date);
+        let dayRecords = records[key] || {};
+
+        let count = habits.filter((habit, index) =>
+            dayRecords[index]
+        ).length;
+
+        let percentage = habits.length
+            ? Math.round((count / habits.length) * 100)
+            : 0;
+
+        let barContainer = document.createElement("div");
+        barContainer.className = "bar-container";
+
+        let bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = Math.max(percentage, 2) + "%";
+
+        let label = document.createElement("div");
+        label.className = "bar-label";
+        label.textContent = date.toLocaleDateString("en-US", {
+            weekday: "short"
+        });
+
+        barContainer.appendChild(bar);
+        barContainer.appendChild(label);
+
+        container.appendChild(barContainer);
+    }
+}
+
+// ========================================
+// ADD NEW HABIT
+// ========================================
+
+function addHabit() {
+    const input = document.getElementById("newHabit");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    habits.push({
+        name: name,
+        points: 30
+    });
+
+    input.value = "";
+
+    saveData();
+    renderTable();
+    updateDashboard();
+}
+
+// ========================================
+// NOTES
+// ========================================
+
+const notes = document.getElementById("notes");
+
+notes.value = localStorage.getItem("habitNotes") || "";
+
+notes.addEventListener("input", () => {
+    localStorage.setItem("habitNotes", notes.value);
+});
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+renderTable();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
