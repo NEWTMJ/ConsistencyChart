@@ -16,20 +16,13 @@
     --muted:#77849a;
     --border:#e1e7f0;
     --blue:#397bdf;
-    --blue-light:#70a6f5;
     --green:#20a775;
-    --green-bg:#20a775;
     --red:#e45c68;
-    --red-bg:#e45c68;
     --excused:#398be0;
     --shadow:0 4px 18px rgba(33,52,85,.055);
 }
 
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
+* {box-sizing:border-box;margin:0;padding:0}
 
 body {
     background:var(--bg);
@@ -39,35 +32,12 @@ body {
     min-height:100vh;
 }
 
-button,input,select,textarea {
-    font:inherit;
-}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer;transition:all .18s ease}
+button:active:not(:disabled) {transform:scale(.94)}
+button:disabled {opacity:.4;cursor:not-allowed}
 
-button {
-    cursor:pointer;
-    transition:
-        transform .18s ease,
-        background .2s ease,
-        color .2s ease,
-        border-color .2s ease,
-        box-shadow .2s ease;
-}
-
-button:active:not(:disabled) {
-    transform:scale(.94);
-}
-
-button:disabled {
-    opacity:.4;
-    cursor:not-allowed;
-}
-
-.app {
-    max-width:1450px;
-    margin:auto;
-}
-
-/* HEADER */
+.app {max-width:1450px;margin:auto}
 
 header {
     display:flex;
@@ -79,19 +49,17 @@ header {
 }
 
 .brand {
-    font-size:27px;
+    font-size:28px;
     font-weight:850;
     letter-spacing:-1.3px;
 }
 
-.brand span {
-    color:var(--blue);
-}
+.brand span {color:var(--blue)}
 
 .tagline {
     color:var(--muted);
-    font-size:11px;
-    letter-spacing:2px;
+    font-size:12px;
+    letter-spacing:1.5px;
     margin-top:5px;
 }
 
@@ -102,12 +70,7 @@ header {
     flex-wrap:wrap;
 }
 
-.storage-status {
-    color:var(--green);
-    font-size:11px;
-}
-
-/* GENERAL PANELS */
+.storage-status {color:var(--green);font-size:11px}
 
 .panel {
     background:var(--panel);
@@ -122,13 +85,9 @@ header {
     font-size:14px;
     font-weight:750;
     margin-bottom:17px;
-    letter-spacing:.2px;
 }
 
-.small {
-    font-size:11px;
-    color:var(--muted);
-}
+.small {font-size:11px;color:var(--muted)}
 
 .overview {
     display:grid;
@@ -174,11 +133,7 @@ header {
 
 /* STREAK */
 
-.flame-wrap {
-    display:flex;
-    align-items:center;
-    gap:13px;
-}
+.flame-wrap {display:flex;align-items:center;gap:13px}
 
 .flame {
     font-size:40px;
@@ -194,13 +149,13 @@ header {
     animation:flicker 1.5s infinite alternate;
 }
 
+.flame.big {
+    text-shadow:0 0 12px #ffb34c,0 0 25px #ff773c;
+}
+
 @keyframes flicker {
     from {transform:rotate(-5deg) scale(.95)}
     to {transform:rotate(5deg) scale(1.1)}
-}
-
-.flame.big {
-    text-shadow:0 0 12px #ffb34c,0 0 25px #ff773c;
 }
 
 /* NAVIGATION */
@@ -220,9 +175,7 @@ header {
     padding:13px 19px;
 }
 
-.nav button:hover {
-    color:var(--blue);
-}
+.nav button:hover {color:var(--blue)}
 
 .nav button.active {
     color:var(--blue);
@@ -230,14 +183,8 @@ header {
     font-weight:750;
 }
 
-.page {
-    display:none;
-    animation:pageIn .28s ease;
-}
-
-.page.active {
-    display:block;
-}
+.page {display:none;animation:pageIn .28s ease}
+.page.active {display:block}
 
 @keyframes pageIn {
     from {opacity:0;transform:translateY(6px)}
@@ -312,7 +259,7 @@ header {
     flex-wrap:wrap;
 }
 
-.mode-switch {
+.mode-switch,.scope-tabs,.chart-mode {
     display:flex;
     gap:3px;
     padding:4px;
@@ -320,16 +267,17 @@ header {
     border-radius:10px;
 }
 
-.mode-switch button {
-    padding:8px 15px;
+.mode-switch button,.scope-tabs button,.chart-mode button {
+    padding:8px 13px;
     color:var(--muted);
     background:transparent;
     border:0;
     border-radius:7px;
-    font-size:12px;
+    font-size:11px;
 }
 
-.mode-switch button.active {
+.mode-switch button.active,.scope-tabs button.active,
+.chart-mode button.active {
     color:white;
     background:var(--blue);
     box-shadow:0 3px 9px #397bdf40;
@@ -360,10 +308,7 @@ header {
 
 /* WEEK VIEW */
 
-.table-scroll {
-    width:100%;
-    overflow-x:auto;
-}
+.table-scroll {width:100%;overflow-x:auto}
 
 table {
     width:100%;
@@ -393,19 +338,10 @@ th:first-child,td:first-child {
     text-align:left;
 }
 
-tbody tr {
-    transition:background .2s;
-}
+tbody tr {transition:background .2s}
+tbody tr:hover {background:#f7f9fd}
 
-tbody tr:hover {
-    background:#f7f9fd;
-}
-
-.habit-meta {
-    display:flex;
-    align-items:center;
-    gap:4px;
-}
+.habit-meta {display:flex;align-items:center;gap:4px}
 
 .habit-name {
     width:100%;
@@ -425,6 +361,14 @@ tbody tr:hover {
     border-color:var(--blue);
 }
 
+.habit-type {
+    display:block;
+    font-size:9px;
+    color:var(--muted);
+    padding-left:6px;
+    margin-top:1px;
+}
+
 .delete-btn {
     border:0;
     background:transparent;
@@ -434,10 +378,7 @@ tbody tr:hover {
     border-radius:6px;
 }
 
-.delete-btn:hover {
-    color:var(--red);
-    background:#e45c6815;
-}
+.delete-btn:hover {color:var(--red);background:#e45c6815}
 
 .cell-controls {
     display:flex;
@@ -445,8 +386,6 @@ tbody tr:hover {
     align-items:center;
     gap:5px;
 }
-
-/* CHECK / MISS / EXCUSED */
 
 .status-btn {
     width:32px;
@@ -457,12 +396,9 @@ tbody tr:hover {
     place-items:center;
     font-size:16px;
     font-weight:900;
-    transition:all .18s ease;
 }
 
-.status-btn:hover {
-    transform:scale(1.13);
-}
+.status-btn:hover {transform:scale(1.13)}
 
 .status-done {
     color:#11885e;
@@ -470,18 +406,10 @@ tbody tr:hover {
     border-color:#a8e7cf;
 }
 
-.status-done:hover {
-    box-shadow:0 0 12px #20a77535;
-}
-
 .status-missed {
     color:#d74756;
     background:#fde4e6;
     border-color:#f6c4c9;
-}
-
-.status-missed:hover {
-    box-shadow:0 0 12px #e45c6835;
 }
 
 .status-excused {
@@ -511,10 +439,7 @@ tbody tr:hover {
     background:#edf6ff;
 }
 
-.rate {
-    font-weight:750;
-    color:var(--muted);
-}
+.rate {font-weight:750;color:var(--muted)}
 
 /* ADD HABITS */
 
@@ -525,13 +450,8 @@ tbody tr:hover {
     margin-top:16px;
 }
 
-.add-row .text-input {
-    flex:1;
-}
-
-.add-row .select-input {
-    min-width:185px;
-}
+.add-row .text-input {flex:1}
+.add-row .select-input {min-width:185px}
 
 /* MONTH VIEW */
 
@@ -555,36 +475,24 @@ tbody tr:hover {
     gap:9px;
 }
 
-.calendar-empty {
-    min-height:100px;
-}
+.calendar-empty {min-height:100px}
 
 .day-tile {
     border:1px solid transparent;
     border-radius:14px;
     min-height:100px;
     padding:9px;
-    position:relative;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
     text-align:left;
     color:white;
     background:#e8edf5;
-    transition:
-        transform .2s,
-        box-shadow .2s,
-        filter .2s;
+    transition:transform .2s,box-shadow .2s,filter .2s;
 }
 
-.day-tile.complete {
-    background:var(--green-bg);
-}
-
-.day-tile.incomplete {
-    background:var(--red-bg);
-}
-
+.day-tile.complete {background:var(--green)}
+.day-tile.incomplete {background:var(--red)}
 .day-tile.empty {
     color:#8794a9;
     background:#edf1f7;
@@ -595,7 +503,6 @@ tbody tr:hover {
     transform:translateY(-4px) scale(1.015);
     filter:brightness(1.035);
     box-shadow:0 7px 16px #263d5b25;
-    z-index:1;
 }
 
 .day-tile.today {
@@ -603,15 +510,10 @@ tbody tr:hover {
     outline-offset:2px;
 }
 
-.day-number {
-    font-size:12px;
-    font-weight:800;
-}
-
+.day-number {font-size:12px;font-weight:800}
 .day-percent {
     font-size:20px;
     font-weight:850;
-    letter-spacing:-.5px;
     text-align:center;
 }
 
@@ -640,7 +542,7 @@ tbody tr:hover {
     background:#fafbfe;
     border:1px solid var(--border);
     border-radius:13px;
-    padding:12px;
+    padding:13px;
 }
 
 .mini-month-title {
@@ -648,16 +550,14 @@ tbody tr:hover {
     background:transparent;
     color:var(--text);
     font-weight:800;
-    font-size:14px;
+    font-size:15px;
     padding:5px;
     margin-bottom:10px;
     width:100%;
     text-align:left;
 }
 
-.mini-month-title:hover {
-    color:var(--blue);
-}
+.mini-month-title:hover {color:var(--blue)}
 
 .mini-weekdays,.mini-calendar {
     display:grid;
@@ -668,13 +568,11 @@ tbody tr:hover {
 .mini-weekdays span {
     text-align:center;
     color:var(--muted);
-    font-size:9px;
-    padding-bottom:5px;
+    font-size:10px;
+    padding-bottom:6px;
 }
 
-.mini-empty {
-    aspect-ratio:1;
-}
+.mini-empty {aspect-ratio:1}
 
 .mini-day {
     min-width:0;
@@ -687,25 +585,14 @@ tbody tr:hover {
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:1px;
+    gap:2px;
     padding:1px;
     transition:transform .15s,filter .15s;
 }
 
-.mini-day.complete {
-    background:var(--green-bg);
-    color:white;
-}
-
-.mini-day.incomplete {
-    background:var(--red-bg);
-    color:white;
-}
-
-.mini-day.empty {
-    background:#edf1f7;
-    color:#8794a9;
-}
+.mini-day.complete {background:var(--green);color:white}
+.mini-day.incomplete {background:var(--red);color:white}
+.mini-day.empty {background:#edf1f7;color:#8794a9}
 
 .mini-day:hover {
     transform:scale(1.13);
@@ -713,23 +600,20 @@ tbody tr:hover {
     z-index:1;
 }
 
-.mini-day.today {
-    outline:2px solid var(--blue);
-}
+.mini-day.today {outline:2px solid var(--blue)}
 
 .mini-number {
-    font-size:8px;
-    line-height:10px;
-    opacity:.9;
+    font-size:11px;
+    line-height:13px;
 }
 
 .mini-percent {
-    font-size:8px;
+    font-size:10px;
+    line-height:12px;
     font-weight:850;
-    line-height:10px;
 }
 
-/* OVERVIEW SIDEBAR */
+/* DASHBOARD SIDEBAR */
 
 .main-grid {
     display:grid;
@@ -790,9 +674,7 @@ tbody tr:hover {
     font-family:inherit;
 }
 
-.note-area:focus {
-    border-color:var(--blue);
-}
+.note-area:focus {border-color:var(--blue)}
 
 /* ANALYTICS */
 
@@ -813,24 +695,24 @@ tbody tr:hover {
 
 .chart-mode {
     display:flex;
-    gap:4px;
+    gap:3px;
     padding:4px;
-    background:#e8edf5;
-    border-radius:9px;
+    background:#e7edf6;
+    border-radius:10px;
 }
 
 .chart-mode button {
-    padding:8px 12px;
-    border:0;
+    padding:8px 13px;
     color:var(--muted);
     background:transparent;
+    border:0;
     border-radius:7px;
     font-size:11px;
 }
 
 .chart-mode button.active {
-    background:var(--blue);
     color:white;
+    background:var(--blue);
 }
 
 .bar-chart {
@@ -874,6 +756,17 @@ tbody tr:hover {
     flex:1;
 }
 
+.panel-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+
+.panel-heading h2 {margin:0}
+
 .habit-analysis {
     display:grid;
     gap:15px;
@@ -881,44 +774,69 @@ tbody tr:hover {
 
 .analysis-row {
     display:grid;
-    grid-template-columns:minmax(75px,1fr) minmax(65px,2fr) 38px;
+    grid-template-columns:minmax(90px,1fr) minmax(65px,2fr) 42px;
     align-items:center;
     gap:10px;
     font-size:11px;
 }
 
-.analysis-row strong {
-    text-align:right;
+.analysis-row strong {text-align:right}
+.analysis-row .progress {margin:0}
+
+.type-label {
+    color:var(--muted);
+    display:block;
+    font-size:9px;
+    margin-top:3px;
 }
 
-.analysis-row .progress {
-    margin:0;
-}
+/* ANALYTICS HEATMAP */
 
-.heatmap {
+.heatmap-month {
     display:grid;
-    grid-template-columns:repeat(26,minmax(0,1fr));
-    gap:4px;
-    margin-top:16px;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:6px;
 }
 
-.heat-cell {
+.heatmap-weekday {
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    padding-bottom:4px;
+}
+
+.heatmap-day {
     aspect-ratio:1;
-    border-radius:3px;
-    background:#e8edf5;
+    min-width:0;
+    border-radius:8px;
+    border:1px solid transparent;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-size:11px;
+    cursor:pointer;
     transition:transform .15s;
 }
 
-.heat-cell:hover {
-    transform:scale(1.3);
+.heatmap-day:hover {transform:scale(1.08)}
+.heatmap-day.complete {background:var(--green);color:white}
+.heatmap-day.incomplete {background:var(--red);color:white}
+.heatmap-day.empty {background:#edf1f7;color:#8794a9}
+
+.heatmap-year {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
 }
 
-.heat-1 {background:#c6eadc}
-.heat-2 {background:#83d8b7}
-.heat-3 {background:#43bd8e}
-.heat-4 {background:#20a775}
+.heatmap-year .mini-month {padding:9px}
+.heatmap-year .mini-month-title {font-size:12px}
+.heatmap-year .mini-weekdays,.heatmap-year .mini-calendar {gap:2px}
+.heatmap-year .mini-number {font-size:9px}
+.heatmap-year .mini-percent {font-size:9px}
 
-/* EXCUSE MODAL */
+/* MODAL */
 
 .modal-overlay {
     position:fixed;
@@ -958,16 +876,8 @@ tbody tr:hover {
     to {transform:translateY(0) scale(1)}
 }
 
-.modal h2 {
-    font-size:18px;
-    margin-bottom:8px;
-}
-
-.modal p {
-    color:var(--muted);
-    font-size:12px;
-    margin-bottom:15px;
-}
+.modal h2 {font-size:18px;margin-bottom:8px}
+.modal p {color:var(--muted);font-size:12px;margin-bottom:15px}
 
 .modal textarea {
     width:100%;
@@ -981,9 +891,7 @@ tbody tr:hover {
     color:var(--text);
 }
 
-.modal textarea:focus {
-    border-color:var(--excused);
-}
+.modal textarea:focus {border-color:var(--excused)}
 
 .modal-actions {
     display:flex;
@@ -993,12 +901,7 @@ tbody tr:hover {
     margin-top:15px;
 }
 
-.modal-right {
-    display:flex;
-    gap:8px;
-}
-
-/* FOOTER */
+.modal-right {display:flex;gap:8px}
 
 .footer {
     color:var(--muted);
@@ -1008,56 +911,32 @@ tbody tr:hover {
 }
 
 @media(max-width:1000px) {
-    .year-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+    .year-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:850px) {
-    .analytics-grid {
-        grid-template-columns:1fr;
-    }
+    .analytics-grid {grid-template-columns:1fr}
 }
 
 @media(max-width:650px) {
     body {padding:12px}
-
-    .overview {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
+    .overview {grid-template-columns:repeat(2,minmax(0,1fr))}
     .stat-value {font-size:25px}
-
     .panel {padding:13px}
-
-    .period-label {
-        min-width:130px;
-        font-size:12px;
-    }
-
+    .period-label {min-width:130px;font-size:12px}
     .year-grid {grid-template-columns:1fr}
-
     .main-grid {grid-template-columns:1fr}
-
     .calendar-weekdays,.month-calendar {gap:4px}
-
-    .day-tile {
-        min-height:68px;
-        padding:5px;
-        border-radius:9px;
-    }
-
+    .day-tile {min-height:68px;padding:5px;border-radius:9px}
     .day-percent {font-size:15px}
-
     .calendar-empty {min-height:68px}
-
-    .year-grid .mini-day {border-radius:5px}
-
-    .heatmap {gap:2px}
-
+    .heatmap-year {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .heatmap-month {gap:3px}
+    .heatmap-day {border-radius:5px;font-size:9px}
     .header-actions {width:100%}
-
     .add-row .select-input {width:100%}
+    .mini-number {font-size:10px}
+    .mini-percent {font-size:9px}
 }
 </style>
 </head>
@@ -1068,7 +947,7 @@ tbody tr:hover {
 <header>
     <div>
         <div class="brand">CONSISTENCY <span>CHART</span></div>
-        <div class="tagline">DISCIPLINE IS BUILT DAILY.</div>
+        <div class="tagline">At Least 1 Percent Better</div>
     </div>
 
     <div class="header-actions">
@@ -1084,7 +963,7 @@ tbody tr:hover {
     <button data-page="analytics">Analytics</button>
 </nav>
 
-<!-- ================= TRACKER ================= -->
+<!-- TRACKER -->
 
 <section id="tracker" class="page active">
 
@@ -1092,7 +971,7 @@ tbody tr:hover {
 
         <div class="panel">
             <div class="stat-label">PERIOD COMPLETION</div>
-            <div class="stat-value" id="statCompletion">0%</div>
+            <div class="stat-value" id="statCompletion">—</div>
             <div class="progress">
                 <div class="progress-fill" id="mainProgress"></div>
             </div>
@@ -1111,7 +990,7 @@ tbody tr:hover {
                 <div class="flame" id="flame">🔥</div>
                 <div>
                     <div class="stat-value" id="statStreak">0</div>
-                    <div class="stat-sub">Days with at least one completion</div>
+                    <div class="stat-sub">At least one completion per day</div>
                 </div>
             </div>
         </div>
@@ -1125,7 +1004,6 @@ tbody tr:hover {
     </div>
 
     <div class="toolbar">
-
         <div class="toolbar-left">
             <div class="mode-switch">
                 <button class="active" data-mode="week">Week</button>
@@ -1138,11 +1016,10 @@ tbody tr:hover {
             <button class="icon-btn" id="previous" title="Previous period">‹</button>
             <div class="period-label" id="periodLabel"></div>
             <button class="icon-btn" id="next" title="Next period">›</button>
-            <input type="date" class="date-input"
-                id="jumpDate" min="2026-01-01" title="Jump to date">
+            <input type="date" class="date-input" id="jumpDate"
+                min="2026-01-01" title="Jump to date">
             <button class="secondary-btn" id="todayBtn">Today</button>
         </div>
-
     </div>
 
     <!-- WEEKLY CHECKLIST -->
@@ -1176,8 +1053,8 @@ tbody tr:hover {
         <div class="month-calendar" id="monthCalendar"></div>
 
         <p class="calendar-note">
-            Green: 80%+ · Red: below 80% · Gray: no recorded activity.
-            Select any day to edit its checklist.
+            Green: 80% or higher · Red: below 80% · Gray: no eligible entries.
+            Select any day to open its checklist.
         </p>
     </div>
 
@@ -1185,13 +1062,10 @@ tbody tr:hover {
 
     <div class="panel" id="yearView" hidden>
         <h2>YEARLY CONSISTENCY</h2>
-
         <div class="year-grid" id="yearGrid"></div>
-
         <p class="calendar-note">
-            Each month displays every day of the month.
-            The percentage is based on completed versus eligible habits.
-            Select any day to edit its checklist.
+            Each month shows every calendar day and its completion percentage.
+            Select a day to edit its checklist.
         </p>
     </div>
 
@@ -1204,18 +1078,18 @@ tbody tr:hover {
             <input class="text-input" id="newHabit"
                 placeholder="Enter a habit..." maxlength="80">
 
-            <select class="select-input" id="habitStart">
-                <option value="today">Start today and forward</option>
-                <option value="baseline2026">2026 baseline (Jan–Dec)</option>
+            <select class="select-input" id="habitType">
+                <option value="flex">Flex Habit — starts today</option>
+                <option value="anchor">Anchor Habit — starts January 2026</option>
             </select>
 
             <button class="primary-btn" id="addHabitBtn">+ Add habit</button>
         </div>
 
         <p class="small" style="margin-top:11px">
-            Standard habits begin on the date they're added.
-            A 2026 baseline applies retroactively from January 1 through December 31, 2026.
-            Removed habits disappear from the active checklist.
+            Anchor Habits apply from January 1, 2026 onward.
+            Flex Habits begin on the date they are added.
+            Removed habits disappear from all views.
         </p>
     </div>
 
@@ -1227,7 +1101,7 @@ tbody tr:hover {
             <h2>COMPLETION OVERVIEW</h2>
 
             <div class="overview-ring" id="overviewRing">
-                <div class="ring-text" id="ringText">0%</div>
+                <div class="ring-text" id="ringText">—</div>
             </div>
 
             <div class="legend">
@@ -1239,20 +1113,16 @@ tbody tr:hover {
 
         <div class="panel">
             <h2>PERSONAL NOTES</h2>
-
             <textarea class="note-area" id="notes"
                 placeholder="Record observations, reminders, or thoughts..."></textarea>
-
-            <p class="small" style="margin-top:9px">
-                Automatically saved.
-            </p>
+            <p class="small" style="margin-top:9px">Automatically saved.</p>
         </div>
 
     </div>
 
 </section>
 
-<!-- ================= ANALYTICS ================= -->
+<!-- ANALYTICS -->
 
 <section id="analytics" class="page">
 
@@ -1260,7 +1130,7 @@ tbody tr:hover {
 
         <div class="panel">
             <div class="stat-label">ALL-TIME COMPLETION</div>
-            <div class="stat-value" id="allTime">0%</div>
+            <div class="stat-value" id="allTime">—</div>
             <div class="stat-sub">Since January 1, 2026</div>
         </div>
 
@@ -1272,7 +1142,7 @@ tbody tr:hover {
 
         <div class="panel">
             <div class="stat-label">BEST DAY</div>
-            <div class="stat-value" id="bestDay">0%</div>
+            <div class="stat-value" id="bestDay">—</div>
             <div class="stat-sub" id="bestDayDate">No data yet</div>
         </div>
 
@@ -1284,12 +1154,14 @@ tbody tr:hover {
 
     </div>
 
+    <!-- COMPLETION TREND -->
+
     <div class="panel" style="margin-bottom:16px">
 
         <div class="analytics-toolbar">
             <div>
                 <h2 style="margin-bottom:5px">COMPLETION TREND</h2>
-                <p class="small" id="chartDescription">Daily completion over the last 30 days.</p>
+                <p class="small" id="chartDescription"></p>
             </div>
 
             <div class="chart-mode">
@@ -1306,40 +1178,64 @@ tbody tr:hover {
 
     <div class="analytics-grid">
 
-        <div class="panel">
-            <h2>INDIVIDUAL HABIT PERFORMANCE</h2>
-            <div class="habit-analysis" id="habitAnalysis"></div>
-        </div>
+        <!-- INDIVIDUAL PERFORMANCE -->
 
         <div class="panel">
-            <h2>CONSISTENCY HEATMAP</h2>
-            <p class="small">Daily performance over the last year.</p>
-            <div class="heatmap" id="heatmap"></div>
-            <p class="small" style="margin-top:12px">
-                Less consistent
-                <span style="color:var(--green)">■ ■ ■ ■</span>
-                More consistent
-            </p>
+
+            <div class="panel-heading">
+                <h2>INDIVIDUAL HABIT PERFORMANCE</h2>
+
+                <div class="scope-tabs">
+                    <button class="active" data-scope-group="performance"
+                        data-scope="month">Month</button>
+                    <button data-scope-group="performance"
+                        data-scope="year">Year</button>
+                </div>
+            </div>
+
+            <p class="small" id="performanceDescription"></p>
+
+            <div class="habit-analysis" id="habitAnalysis"
+                style="margin-top:17px"></div>
+
+        </div>
+
+        <!-- CONSISTENCY HEATMAP -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h2>CONSISTENCY HEATMAP</h2>
+
+                <div class="scope-tabs">
+                    <button class="active" data-scope-group="heatmap"
+                        data-scope="month">Month</button>
+                    <button data-scope-group="heatmap"
+                        data-scope="year">Year</button>
+                </div>
+            </div>
+
+            <p class="small" id="heatmapDescription"></p>
+
+            <div id="heatmapContent" style="margin-top:16px"></div>
+
         </div>
 
     </div>
 
 </section>
 
-<div class="footer">CONSISTENCY CHART · DISCIPLINE IS BUILT DAILY.</div>
+<div class="footer">CONSISTENCY CHART · AT LEAST 1 PERCENT BETTER.</div>
 
 </div>
 
-<!-- ================= EXCUSE MODAL ================= -->
+<!-- EXCUSE MODAL -->
 
 <div class="modal-overlay" id="excuseModal">
     <div class="modal">
 
         <h2>Record an excuse</h2>
-
-        <p id="excuseDescription">
-            Explain why this habit could not be completed.
-        </p>
+        <p id="excuseDescription"></p>
 
         <textarea id="excuseReason"
             placeholder="Example: Birthday dinner, family event, illness..."></textarea>
@@ -1351,13 +1247,8 @@ tbody tr:hover {
             </button>
 
             <div class="modal-right">
-                <button class="secondary-btn" id="cancelExcuseBtn">
-                    Cancel
-                </button>
-
-                <button class="primary-btn" id="saveExcuseBtn">
-                    Save excuse
-                </button>
+                <button class="secondary-btn" id="cancelExcuseBtn">Cancel</button>
+                <button class="primary-btn" id="saveExcuseBtn">Save excuse</button>
             </div>
 
         </div>
@@ -1373,19 +1264,20 @@ tbody tr:hover {
 const DB_NAME = "ConsistencyChartDB";
 const DB_VERSION = 1;
 const MIN_DATE = "2026-01-01";
-const BASELINE_END = "2027-01-01";
 
 let db;
 
 let data = {
-    habits: [],
-    records: {},
-    excuses: {},
-    notes: ""
+    habits:[],
+    records:{},
+    excuses:{},
+    notes:""
 };
 
 let mode = "week";
 let analyticsMode = "daily";
+let performanceScope = "month";
+let heatmapScope = "month";
 
 let selectedDate = new Date();
 selectedDate.setHours(12,0,0,0);
@@ -1394,22 +1286,20 @@ let excuseTarget = null;
 
 const $ = id => document.getElementById(id);
 
-function makeID() {
-    return crypto.randomUUID
-        ? crypto.randomUUID()
-        : "habit-" + Date.now() + "-" + Math.random();
-}
-
 // ==================================================
 // DATE UTILITIES
 // ==================================================
 
-function dateKey(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth()+1).padStart(2,"0");
-    const d = String(date.getDate()).padStart(2,"0");
+function makeID() {
+    return crypto.randomUUID
+        ? crypto.randomUUID()
+        : "habit-"+Date.now()+"-"+Math.random();
+}
 
-    return `${y}-${m}-${d}`;
+function dateKey(date) {
+    return date.getFullYear()+"-"+
+        String(date.getMonth()+1).padStart(2,"0")+"-"+
+        String(date.getDate()).padStart(2,"0");
 }
 
 function parseDate(key) {
@@ -1417,9 +1307,9 @@ function parseDate(key) {
     return new Date(y,m-1,d,12);
 }
 
-function addDays(date,amount) {
+function addDays(date,n) {
     const d = new Date(date);
-    d.setDate(d.getDate()+amount);
+    d.setDate(d.getDate()+n);
     return d;
 }
 
@@ -1431,14 +1321,35 @@ function isFuture(key) {
     return key > todayKey();
 }
 
-function formatDate(date,options) {
-    return date.toLocaleDateString("en-US",options);
-}
-
 function validKey(key) {
     return typeof key === "string" &&
         /^\d{4}-\d{2}-\d{2}$/.test(key) &&
         key >= MIN_DATE;
+}
+
+function formatDate(date,options) {
+    return date.toLocaleDateString("en-US",options);
+}
+
+function shiftMonths(date,amount) {
+    const originalDay = date.getDate();
+
+    const result = new Date(
+        date.getFullYear(),
+        date.getMonth()+amount,
+        1,
+        12
+    );
+
+    const lastDay = new Date(
+        result.getFullYear(),
+        result.getMonth()+1,
+        0
+    ).getDate();
+
+    result.setDate(Math.min(originalDay,lastDay));
+
+    return result;
 }
 
 function escapeHTML(value) {
@@ -1452,14 +1363,16 @@ function escapeHTML(value) {
 }
 
 // ==================================================
-// INDEXEDDB
+// DATABASE
 // ==================================================
 
 function openDatabase() {
     return new Promise((resolve,reject) => {
+
         const request = indexedDB.open(DB_NAME,DB_VERSION);
 
         request.onupgradeneeded = event => {
+
             const database = event.target.result;
 
             if(!database.objectStoreNames.contains("app")) {
@@ -1474,6 +1387,7 @@ function openDatabase() {
 
 function readDatabase() {
     return new Promise((resolve,reject) => {
+
         const transaction = db.transaction("app","readonly");
         const request = transaction.objectStore("app").get("main");
 
@@ -1486,7 +1400,7 @@ let saveQueue = Promise.resolve();
 
 function saveDatabase() {
 
-    saveQueue = saveQueue.catch(() => {}).then(() =>
+    saveQueue = saveQueue.catch(()=>{}).then(() =>
         new Promise((resolve,reject) => {
 
             const transaction = db.transaction("app","readwrite");
@@ -1500,7 +1414,9 @@ function saveDatabase() {
     );
 
     saveQueue.catch(error => {
+
         console.error(error);
+
         $("storageStatus").textContent = "● Storage error";
         $("storageStatus").style.color = "var(--red)";
     });
@@ -1525,29 +1441,30 @@ function normalizeData(saved) {
 
     data.habits = data.habits.map(h => {
 
-        const oldRemoved = validKey(h.archivedAt)
-            ? h.archivedAt : null;
+        const oldType = h.type ||
+            (h.baseline2026 === true ? "anchor" : "flex");
 
-        let createdAt = validKey(h.createdAt)
-            ? h.createdAt : todayKey();
+        const type = oldType === "anchor" ? "anchor" : "flex";
 
-        const baseline = h.baseline2026 === true;
-
-        if(baseline) createdAt = MIN_DATE;
+        const createdAt = type === "anchor"
+            ? MIN_DATE
+            : validKey(h.createdAt) ? h.createdAt : todayKey();
 
         return {
-            ...h,
             id:String(h.id || makeID()),
             name:String(h.name || "New habit"),
+            type,
             createdAt,
-            baseline2026:baseline,
-            removedAt:validKey(h.removedAt)
-                ? h.removedAt : oldRemoved
+            deleted:Boolean(
+                h.deleted ||
+                h.removedAt ||
+                h.archivedAt
+            )
         };
     });
 
-    // Convert older true/false completion records
-    // into the new named status format.
+    // Convert old boolean completion records into named statuses.
+
     for(const key of Object.keys(data.records)) {
 
         const record = data.records[key];
@@ -1559,29 +1476,21 @@ function normalizeData(saved) {
 
         for(const id of Object.keys(record)) {
 
-            if(record[id] === true) {
-                record[id] = "done";
-            }
+            if(record[id] === true) record[id] = "done";
+            if(record[id] === false) record[id] = "missed";
 
-            if(record[id] === false) {
-                record[id] = "missed";
-            }
-
-            if(record[id] !== "done" && record[id] !== "missed") {
+            if(
+                record[id] !== "done" &&
+                record[id] !== "missed"
+            ) {
                 delete record[id];
             }
-        }
-    }
-
-    for(const key of Object.keys(data.excuses)) {
-        if(!data.excuses[key] || typeof data.excuses[key] !== "object") {
-            delete data.excuses[key];
         }
     }
 }
 
 // ==================================================
-// INITIALIZE APPLICATION
+// INITIALIZATION
 // ==================================================
 
 async function initialize() {
@@ -1600,11 +1509,7 @@ async function initialize() {
             normalizeData(saved);
             await saveDatabase();
         } else {
-
-            // Start with an empty tracker.
-            // You choose your own baseline habits.
             data.habits = [];
-
             await saveDatabase();
         }
 
@@ -1636,28 +1541,80 @@ async function initialize() {
 }
 
 // ==================================================
-// HABIT DATE RULES
+// ANCHOR AND FLEX HABITS
 // ==================================================
 
 function activeOn(habit,key) {
 
+    if(habit.deleted) return false;
+
     if(key < habit.createdAt) return false;
-
-    // Baseline habits exist only during 2026.
-    if(habit.baseline2026) {
-        if(key < MIN_DATE || key >= BASELINE_END) return false;
-    }
-
-    // Removed habits do not apply from their removal date onward.
-    if(habit.removedAt && key >= habit.removedAt) {
-        return false;
-    }
 
     return true;
 }
 
 function activeHabits(key) {
     return data.habits.filter(h => activeOn(h,key));
+}
+
+function addHabit() {
+
+    const nameInput = $("newHabit");
+    const name = nameInput.value.trim();
+
+    if(!name) {
+        nameInput.focus();
+        return;
+    }
+
+    const type = $("habitType").value;
+
+    data.habits.push({
+        id:makeID(),
+        name,
+        type,
+        createdAt:type === "anchor" ? MIN_DATE : todayKey(),
+        deleted:false
+    });
+
+    nameInput.value = "";
+    $("habitType").value = "flex";
+
+    saveDatabase();
+    renderAll();
+    renderAnalytics();
+
+    nameInput.focus();
+}
+
+function removeHabit(id) {
+
+    const habit = data.habits.find(h=>h.id===id);
+
+    if(!habit) return;
+
+    if(!confirm(
+        `Remove "${habit.name}" from the entire tracker?\n\nIt will disappear from all historical views and analytics. Adding it again creates a new habit.`
+    )) return;
+
+    habit.deleted = true;
+
+    saveDatabase();
+    renderAll();
+    renderAnalytics();
+}
+
+function renameHabit(id,name) {
+
+    const habit = data.habits.find(h=>h.id===id);
+
+    if(!habit || !name.trim()) return;
+
+    habit.name = name.trim();
+
+    saveDatabase();
+    renderAll();
+    renderAnalytics();
 }
 
 // ==================================================
@@ -1671,18 +1628,15 @@ function statusOf(habit,key) {
     const saved = data.records[key]?.[habit.id];
 
     if(saved === "done") return "done";
+
+    // An excuse takes the entry out of the completion denominator.
+    if(data.excuses[key]?.[habit.id]) return "excused";
+
     if(saved === "missed") return "missed";
 
-    if(data.excuses[key]?.[habit.id]) {
-        return "excused";
-    }
+    // Unfilled previous days automatically become missed.
+    if(key < todayKey()) return "missed";
 
-    // An unfilled previous date automatically becomes missed.
-    if(key < todayKey()) {
-        return "missed";
-    }
-
-    // Current and future dates remain pending.
     return "pending";
 }
 
@@ -1695,7 +1649,7 @@ function dayStats(key) {
     let excused = 0;
     let pending = 0;
 
-    for(const h of habits) {
+    habits.forEach(h => {
 
         const status = statusOf(h,key);
 
@@ -1703,10 +1657,10 @@ function dayStats(key) {
         if(status === "missed") missed++;
         if(status === "excused") excused++;
         if(status === "pending") pending++;
-    }
+    });
 
-    // Excused habits do not count against completion.
-    const eligible = done + missed + pending;
+    // Excused entries are not part of the denominator.
+    const eligible = done+missed+pending;
 
     const percentage = eligible
         ? Math.round(done/eligible*100)
@@ -1717,11 +1671,6 @@ function dayStats(key) {
         Object.keys(data.excuses[key] || {}).length
     );
 
-    // Future dates with no manual entries are shown as blank,
-    // rather than prematurely displaying 0%.
-    const hasVisibleProgress =
-        key <= todayKey() || hasActivity;
-
     return {
         done,
         missed,
@@ -1730,98 +1679,29 @@ function dayStats(key) {
         total:habits.length,
         eligible,
         percentage,
-        hasVisibleProgress
+        hasVisibleProgress:key<=todayKey() || hasActivity
     };
 }
 
 // ==================================================
-// ADD AND REMOVE HABITS
+// COMPLETION CYCLE
 // ==================================================
 
-function addHabit() {
-
-    const input = $("newHabit");
-    const name = input.value.trim();
-
-    if(!name) {
-        input.focus();
-        return;
-    }
-
-    const baseline = $("habitStart").value === "baseline2026";
-
-    data.habits.push({
-        id:makeID(),
-        name:name,
-        createdAt:baseline ? MIN_DATE : todayKey(),
-        baseline2026:baseline,
-        removedAt:null
-    });
-
-    input.value = "";
-    $("habitStart").value = "today";
-
-    saveDatabase();
-    renderAll();
-    renderAnalytics();
-
-    input.focus();
-}
-
-function removeHabit(id) {
-
-    const habit = data.habits.find(h => h.id === id);
-
-    if(!habit) return;
-
-    const confirmed = confirm(
-        `Remove "${habit.name}" from the entire active tracker?\n\nIts existing historical records will remain saved. Adding the habit again will create a new entry.`
-    );
-
-    if(!confirmed) return;
-
-    habit.removedAt = todayKey();
-
-    saveDatabase();
-    renderAll();
-    renderAnalytics();
-}
-
-function renameHabit(id,name) {
-
-    const habit = data.habits.find(h => h.id === id);
-
-    if(!habit || !name.trim()) return;
-
-    habit.name = name.trim();
-
-    saveDatabase();
-    renderAll();
-    renderAnalytics();
-}
-
-// ==================================================
-// COMPLETION BUTTON CYCLE
-// ==================================================
-
-// Status cycle:
-// Pending -> Done
-// Missed -> Done
-// Excused -> Done
-// Done -> Missed
-// Missed -> Done
+// 1st click: completed
+// 2nd click: missed
+// 3rd click: completed
+//
+// All dates are editable, including historical and future dates.
 
 function toggleStatus(id,key) {
 
     if(!validKey(key)) return;
 
-    const habit = data.habits.find(h => h.id === id);
+    const habit = data.habits.find(h=>h.id===id);
 
     if(!habit || !activeOn(habit,key)) return;
 
-    if(!data.records[key]) {
-        data.records[key] = {};
-    }
+    if(!data.records[key]) data.records[key] = {};
 
     const current = statusOf(habit,key);
 
@@ -1848,12 +1728,12 @@ function toggleStatus(id,key) {
 }
 
 // ==================================================
-// EXCUSE SYSTEM
+// EXCUSES
 // ==================================================
 
 function openExcuse(id,key) {
 
-    const habit = data.habits.find(h => h.id === id);
+    const habit = data.habits.find(h=>h.id===id);
 
     if(!habit || !activeOn(habit,key)) return;
 
@@ -1896,6 +1776,7 @@ function saveExcuse() {
 
     data.excuses[key][id] = reason;
 
+    // An excuse replaces a previous done or missed status.
     if(data.records[key]) {
         delete data.records[key][id];
 
@@ -1934,7 +1815,7 @@ function removeExcuse() {
 }
 
 // ==================================================
-// DATE NAVIGATION
+// CALENDAR NAVIGATION
 // ==================================================
 
 function setMode(newMode) {
@@ -1944,7 +1825,7 @@ function setMode(newMode) {
     document.querySelectorAll("[data-mode]").forEach(button => {
         button.classList.toggle(
             "active",
-            button.dataset.mode === mode
+            button.dataset.mode===mode
         );
     });
 
@@ -1955,22 +1836,22 @@ function navigate(direction) {
 
     const next = new Date(selectedDate);
 
-    if(mode === "week") {
+    if(mode==="week") {
         next.setDate(next.getDate()+direction*7);
     }
 
-    if(mode === "month") {
+    if(mode==="month") {
         next.setDate(1);
         next.setMonth(next.getMonth()+direction);
     }
 
-    if(mode === "year") {
+    if(mode==="year") {
         next.setMonth(0);
         next.setDate(1);
         next.setFullYear(next.getFullYear()+direction);
     }
 
-    if(dateKey(next) < MIN_DATE) return;
+    if(dateKey(next)<MIN_DATE) return;
 
     selectedDate = next;
 
@@ -1979,19 +1860,18 @@ function navigate(direction) {
 
 function periodTitle() {
 
-    if(mode === "week") {
+    if(mode==="week") {
 
         const end = addDays(selectedDate,6);
 
         return formatDate(selectedDate,{
             month:"short",day:"numeric"
-        }) + " – " +
-        formatDate(end,{
+        })+" – "+formatDate(end,{
             month:"short",day:"numeric",year:"numeric"
         });
     }
 
-    if(mode === "month") {
+    if(mode==="month") {
         return formatDate(selectedDate,{
             month:"long",year:"numeric"
         });
@@ -2003,87 +1883,29 @@ function periodTitle() {
 function renderNavigation() {
 
     $("periodLabel").textContent = periodTitle();
-
     $("jumpDate").value = dateKey(selectedDate);
 
-    let cannotGoBack = false;
+    let blocked = false;
 
-    if(mode === "week") {
-        cannotGoBack =
-            dateKey(addDays(selectedDate,-7)) < MIN_DATE;
+    if(mode==="week") {
+        blocked = dateKey(addDays(selectedDate,-7))<MIN_DATE;
     }
 
-    if(mode === "month") {
-        cannotGoBack =
-            selectedDate.getFullYear() === 2026 &&
-            selectedDate.getMonth() === 0;
+    if(mode==="month") {
+        blocked =
+            selectedDate.getFullYear()===2026 &&
+            selectedDate.getMonth()===0;
     }
 
-    if(mode === "year") {
-        cannotGoBack =
-            selectedDate.getFullYear() <= 2026;
+    if(mode==="year") {
+        blocked = selectedDate.getFullYear()<=2026;
     }
 
-    $("previous").disabled = cannotGoBack;
+    $("previous").disabled = blocked;
 }
 
 // ==================================================
-// CALENDAR TILE COLORS
-// ==================================================
-
-function tileClass(stats) {
-
-    if(
-        stats.percentage === null ||
-        !stats.hasVisibleProgress
-    ) {
-        return "empty";
-    }
-
-    return stats.percentage >= 80
-        ? "complete"
-        : "incomplete";
-}
-
-function dateTile(key) {
-
-    const date = parseDate(key);
-    const stats = dayStats(key);
-    const color = tileClass(stats);
-
-    const pct = stats.percentage === null ||
-        !stats.hasVisibleProgress
-        ? "—"
-        : stats.percentage+"%";
-
-    const description =
-        stats.percentage === null
-        ? "No eligible habits"
-        : `${stats.done} completed · ${stats.missed} missed · ${stats.excused} excused`;
-
-    return `
-        <button class="day-tile ${color}"
-            data-open-day="${key}"
-            title="${escapeHTML(description)}">
-
-            <span class="day-number">
-                ${date.getDate()}
-            </span>
-
-            <span class="day-percent">
-                ${pct}
-            </span>
-
-            <span class="day-description">
-                ${stats.total ? `${stats.done}/${stats.total} habits` : "No habits"}
-            </span>
-
-        </button>
-    `;
-}
-
-// ==================================================
-// WEEKLY CHECKLIST
+// WEEK VIEW
 // ==================================================
 
 function renderWeek() {
@@ -2096,7 +1918,7 @@ function renderWeek() {
     $("tableHead").innerHTML = `
         <tr>
             <th>HABIT</th>
-            ${dates.map(d => `
+            ${dates.map(d=>`
                 <th>
                     ${formatDate(d,{weekday:"short"})}<br>
                     ${formatDate(d,{month:"short",day:"numeric"})}
@@ -2107,11 +1929,9 @@ function renderWeek() {
         </tr>
     `;
 
-    // Removed habits are hidden completely.
-    // New habits appear only on dates from their creation date onward.
     const habits = data.habits.filter(h =>
-        !h.removedAt &&
-        dates.some(d => activeOn(h,dateKey(d)))
+        !h.deleted &&
+        dates.some(d=>activeOn(h,dateKey(d)))
     );
 
     if(!habits.length) {
@@ -2119,7 +1939,7 @@ function renderWeek() {
         $("tableBody").innerHTML = `
             <tr>
                 <td colspan="10" class="empty">
-                    No habits scheduled in this period. Add a habit below.
+                    No habits in this period. Add one below.
                 </td>
             </tr>
         `;
@@ -2127,12 +1947,12 @@ function renderWeek() {
         return;
     }
 
-    $("tableBody").innerHTML = habits.map(h => {
+    $("tableBody").innerHTML = habits.map(h=>{
 
         let done = 0;
         let eligible = 0;
 
-        const cells = dates.map(d => {
+        const cells = dates.map(d=>{
 
             const key = dateKey(d);
             const status = statusOf(h,key);
@@ -2141,22 +1961,20 @@ function renderWeek() {
                 eligible++;
             }
 
-            if(status === "done") done++;
+            if(status==="done") done++;
 
-            if(status === "inactive") {
-                return `<td>—</td>`;
-            }
+            if(status==="inactive") return "<td>—</td>";
 
-            const symbols = {
+            const symbol = {
                 done:"✓",
                 missed:"×",
                 excused:"●",
                 pending:"○"
-            };
+            }[status];
 
-            const title = status === "excused"
-                ? "Excused: " + (data.excuses[key]?.[h.id] || "")
-                : status.charAt(0).toUpperCase()+status.slice(1);
+            const title = status==="excused"
+                ? "Excused: "+(data.excuses[key]?.[h.id] || "")
+                : status;
 
             return `
                 <td>
@@ -2167,15 +1985,14 @@ function renderWeek() {
                             data-habit="${escapeHTML(h.id)}"
                             data-date="${key}"
                             title="${escapeHTML(title)}">
-                            ${symbols[status]}
+                            ${symbol}
                         </button>
 
                         <button class="excuse-btn"
                             data-action="excuse"
                             data-habit="${escapeHTML(h.id)}"
-                            data-date="${key}"
-                            title="Record or edit an excuse">
-                            ${status === "excused" ? "Edit" : "Excuse"}
+                            data-date="${key}">
+                            ${status==="excused"?"Edit":"Excuse"}
                         </button>
 
                     </div>
@@ -2185,25 +2002,28 @@ function renderWeek() {
 
         const rate = eligible
             ? Math.round(done/eligible*100)
-            : 0;
+            : null;
 
         return `
             <tr>
-
                 <td>
                     <div class="habit-meta">
+                        <div style="flex:1;min-width:0">
+                            <input class="habit-name"
+                                data-rename="${escapeHTML(h.id)}"
+                                maxlength="80"
+                                value="${escapeHTML(h.name)}">
 
-                        <input class="habit-name"
-                            data-rename="${escapeHTML(h.id)}"
-                            value="${escapeHTML(h.name)}"
-                            maxlength="80">
-
+                            <span class="habit-type">
+                                ${h.type==="anchor"?"ANCHOR HABIT":"FLEX HABIT"}
+                            </span>
+                        </div>
                     </div>
                 </td>
 
                 ${cells}
 
-                <td class="rate">${rate}%</td>
+                <td class="rate">${rate===null?"—":rate+"%"}</td>
 
                 <td>
                     <button class="delete-btn"
@@ -2212,15 +2032,53 @@ function renderWeek() {
                         ×
                     </button>
                 </td>
-
             </tr>
         `;
-
     }).join("");
 }
 
 // ==================================================
-// MONTHLY OVERVIEW
+// SHARED CALENDAR TILES
+// ==================================================
+
+function tileClass(stats) {
+
+    if(stats.percentage===null || !stats.hasVisibleProgress) {
+        return "empty";
+    }
+
+    return stats.percentage>=80 ? "complete" : "incomplete";
+}
+
+function dateTile(key) {
+
+    const d = parseDate(key);
+    const stats = dayStats(key);
+    const color = tileClass(stats);
+
+    const pct =
+        stats.percentage===null || !stats.hasVisibleProgress
+            ? "—"
+            : stats.percentage+"%";
+
+    return `
+        <button class="day-tile ${color} ${key===todayKey()?"today":""}"
+            data-open-day="${key}"
+            title="${escapeHTML(`${stats.done} completed, ${stats.missed} missed, ${stats.excused} excused`)}">
+
+            <span class="day-number">${d.getDate()}</span>
+            <span class="day-percent">${pct}</span>
+
+            <span class="day-description">
+                ${stats.total ? stats.done+"/"+stats.total+" habits" : "No habits"}
+            </span>
+
+        </button>
+    `;
+}
+
+// ==================================================
+// MONTH VIEW
 // ==================================================
 
 function renderMonth() {
@@ -2228,9 +2086,7 @@ function renderMonth() {
     const year = selectedDate.getFullYear();
     const month = selectedDate.getMonth();
 
-    const first = new Date(year,month,1,12);
-    const offset = first.getDay();
-
+    const offset = new Date(year,month,1,12).getDay();
     const days = new Date(year,month+1,0).getDate();
 
     let html = "";
@@ -2240,114 +2096,104 @@ function renderMonth() {
     }
 
     for(let day=1;day<=days;day++) {
-
-        const key = dateKey(new Date(year,month,day,12));
-
-        const isToday = key === todayKey();
-
-        html += dateTile(key).replace(
-            'class="day-tile ',
-            `class="day-tile ${isToday ? "today " : ""}`
-        );
+        html += dateTile(dateKey(new Date(year,month,day,12)));
     }
 
     $("monthCalendar").innerHTML = html;
 }
 
 // ==================================================
-// YEARLY OVERVIEW
+// SHARED MINI MONTH CALENDAR
+// ==================================================
+
+function miniMonthHTML(year,month,headingClickable=true) {
+
+    const first = new Date(year,month,1,12);
+    const offset = first.getDay();
+    const days = new Date(year,month+1,0).getDate();
+
+    let html = "";
+
+    for(let i=0;i<offset;i++) {
+        html += `<div class="mini-empty"></div>`;
+    }
+
+    for(let day=1;day<=days;day++) {
+
+        const key = dateKey(new Date(year,month,day,12));
+        const stats = dayStats(key);
+        const color = tileClass(stats);
+
+        const pct =
+            stats.percentage===null || !stats.hasVisibleProgress
+                ? "—"
+                : stats.percentage+"%";
+
+        html += `
+            <button class="mini-day ${color} ${key===todayKey()?"today":""}"
+                data-open-day="${key}"
+                title="${key}: ${pct}">
+
+                <span class="mini-number">${day}</span>
+                <span class="mini-percent">${pct}</span>
+
+            </button>
+        `;
+    }
+
+    return `
+        <div class="mini-month">
+
+            ${headingClickable
+                ? `<button class="mini-month-title"
+                    data-open-month="${dateKey(first)}">
+                    ${formatDate(first,{month:"long"})}
+                   </button>`
+                : `<div class="mini-month-title">
+                    ${formatDate(first,{month:"long"})}
+                   </div>`
+            }
+
+            <div class="mini-weekdays">
+                ${["S","M","T","W","T","F","S"].map(d=>`<span>${d}</span>`).join("")}
+            </div>
+
+            <div class="mini-calendar">${html}</div>
+
+        </div>
+    `;
+}
+
+// ==================================================
+// YEAR VIEW
 // ==================================================
 
 function renderYear() {
 
     const year = selectedDate.getFullYear();
 
-    const weekdays = ["S","M","T","W","T","F","S"];
-
     let html = "";
 
     for(let month=0;month<12;month++) {
-
-        const first = new Date(year,month,1,12);
-        const offset = first.getDay();
-
-        const days = new Date(year,month+1,0).getDate();
-
-        let daysHTML = "";
-
-        for(let i=0;i<offset;i++) {
-            daysHTML += `<div class="mini-empty"></div>`;
-        }
-
-        for(let day=1;day<=days;day++) {
-
-            const key = dateKey(new Date(year,month,day,12));
-            const stats = dayStats(key);
-            const color = tileClass(stats);
-
-            const percentage =
-                stats.percentage === null ||
-                !stats.hasVisibleProgress
-                    ? "—"
-                    : stats.percentage+"%";
-
-            const isToday = key === todayKey();
-
-            const classes = [
-                "mini-day",
-                color,
-                isToday ? "today" : ""
-            ].join(" ");
-
-            daysHTML += `
-                <button class="${classes}"
-                    data-open-day="${key}"
-                    title="${escapeHTML(
-                        `${key}: ${percentage}, ${stats.done} completed, ${stats.missed} missed, ${stats.excused} excused`
-                    )}">
-
-                    <span class="mini-number">${day}</span>
-                    <span class="mini-percent">${percentage}</span>
-
-                </button>
-            `;
-        }
-
-        html += `
-            <div class="mini-month">
-
-                <button class="mini-month-title"
-                    data-open-month="${dateKey(first)}">
-
-                    ${formatDate(first,{month:"long"})}
-
-                </button>
-
-                <div class="mini-weekdays">
-                    ${weekdays.map(d=>`<span>${d}</span>`).join("")}
-                </div>
-
-                <div class="mini-calendar">
-                    ${daysHTML}
-                </div>
-
-            </div>
-        `;
+        html += miniMonthHTML(year,month,true);
     }
 
     $("yearGrid").innerHTML = html;
 }
 
 // ==================================================
-// STREAK SYSTEM
+// STREAKS
 // ==================================================
 
-// A day counts toward a streak when AT LEAST ONE habit
-// was actually completed. Perfect days are not required.
-// Excuses do not themselves increase a streak.
+// A day counts when at least one active habit is completed.
+// Other habits can be missed or excused.
+// An excuse alone is not a completion.
 
 function dayHasCompletion(key) {
-    return dayStats(key).done > 0;
+
+    return activeHabits(key).some(h=>
+        statusOf(h,key)==="done"
+    );
 }
 
 function calculateStreaks() {
@@ -2357,13 +2203,14 @@ function calculateStreaks() {
     let current = 0;
     let cursor = today;
 
-    // When today's first completion has not happened yet,
-    // yesterday can still be the latest streak day.
+    // When today has not yet had a completion,
+    // yesterday remains the latest possible streak day.
+
     if(!dayHasCompletion(todayKey())) {
         cursor = addDays(cursor,-1);
     }
 
-    while(dateKey(cursor) >= MIN_DATE) {
+    while(dateKey(cursor)>=MIN_DATE) {
 
         if(!dayHasCompletion(dateKey(cursor))) break;
 
@@ -2400,385 +2247,515 @@ function calculateStreaks() {
 
 function periodKeys() {
 
-    if(mode === "week") {
+    if(mode==="week") {
         return Array.from({length:7},(_,i)=>
             dateKey(addDays(selectedDate,i))
         );
     }
 
-    if(mode === "month") {
+    if(mode==="month") {
 
         const year = selectedDate.getFullYear();
         const month = selectedDate.getMonth();
 
-        const count = new Date(year,month+1,0).getDate();
+        const days = new Date(year,month+1,0).getDate();
 
-        return Array.from({length:count},(_,i)=>
+        return Array.from({length:days},(_,i)=>
             dateKey(new Date(year,month,i+1,12))
         );
     }
 
     const year = selectedDate.getFullYear();
-    const count = new Date(year,11,31).getDate();
+    const days = new Date(year,11,31).getDate();
 
-    return Array.from({length:count},(_,i)=>
+    return Array.from({length:days},(_,i)=>
         dateKey(new Date(year,0,i+1,12))
     );
 }
 
 function periodStatistics() {
 
-    let done = 0;
-    let missed = 0;
-    let excused = 0;
-    let eligible = 0;
+    let done=0,missed=0,excused=0,eligible=0;
 
     for(const key of periodKeys()) {
 
-        if(key > todayKey()) continue;
+        if(isFuture(key)) continue;
 
-        const stats = dayStats(key);
+        const s=dayStats(key);
 
-        done += stats.done;
-        missed += stats.missed;
-        excused += stats.excused;
-        eligible += stats.eligible;
+        done+=s.done;
+        missed+=s.missed;
+        excused+=s.excused;
+        eligible+=s.eligible;
     }
 
     return {
-        done,
-        missed,
-        excused,
-        eligible,
+        done,missed,excused,eligible,
         percentage:eligible
             ? Math.round(done/eligible*100)
-            : 0
+            : null
     };
 }
 
 // ==================================================
-// DASHBOARD
+// MAIN DASHBOARD
 // ==================================================
 
 function renderDashboard() {
 
-    const stats = periodStatistics();
-    const streaks = calculateStreaks();
+    const s=periodStatistics();
+    const streaks=calculateStreaks();
 
     $("statCompletion").textContent =
-        stats.percentage+"%";
+        s.percentage===null?"—":s.percentage+"%";
 
     $("mainProgress").style.width =
-        stats.percentage+"%";
+        (s.percentage===null?0:s.percentage)+"%";
 
-    $("statCompleted").textContent =
-        stats.done;
+    $("statCompleted").textContent=s.done;
 
-    $("statCompletedSub").textContent =
-        stats.eligible+" eligible habit entries";
+    $("statCompletedSub").textContent=
+        s.eligible+" eligible habit entries";
 
-    $("periodSub").textContent =
-        mode === "week" ? "Selected seven-day period" :
-        mode === "month" ? "Selected calendar month" :
+    $("periodSub").textContent=
+        mode==="week"?"Selected seven-day period":
+        mode==="month"?"Selected calendar month":
         "Selected calendar year";
 
-    $("ringText").textContent =
-        stats.percentage+"%";
+    $("ringText").textContent=
+        s.percentage===null?"—":s.percentage+"%";
 
-    const degrees = stats.percentage*3.6;
+    const degrees=s.percentage===null?0:s.percentage*3.6;
 
-    $("overviewRing").style.background =
+    $("overviewRing").style.background=
         `conic-gradient(var(--blue) ${degrees}deg,#e8edf5 ${degrees}deg)`;
 
-    $("completedLegend").textContent =
-        stats.done+" completed";
+    $("completedLegend").textContent=s.done+" completed";
+    $("remainingLegend").textContent=s.missed+" missed";
+    $("excusedLegend").textContent=s.excused+" excused";
 
-    $("remainingLegend").textContent =
-        stats.missed+" missed";
+    $("statStreak").textContent=streaks.current;
+    $("statLongest").textContent=streaks.longest;
 
-    $("excusedLegend").textContent =
-        stats.excused+" excused";
-
-    $("statStreak").textContent =
-        streaks.current;
-
-    $("statLongest").textContent =
-        streaks.longest;
-
-    const flame = $("flame");
+    const flame=$("flame");
 
     flame.classList.toggle("active",streaks.current>0);
     flame.classList.toggle("big",streaks.current>=7);
 
-    flame.style.fontSize =
+    flame.style.fontSize=
         Math.min(40+streaks.current*2,75)+"px";
 }
 
 // ==================================================
-// ANALYTICS CHART MODES
+// ANALYTICS: DATE RANGES
 // ==================================================
 
-function setAnalyticsMode(newMode) {
+function dateRangeKeys(start,end) {
 
-    analyticsMode = newMode;
+    const keys=[];
 
-    document.querySelectorAll("[data-chart-mode]").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.chartMode === newMode
-        );
-    });
+    for(let d=new Date(start);d<=end;d=addDays(d,1)) {
+        keys.push(dateKey(d));
+    }
 
-    renderTrendChart();
+    return keys;
 }
 
 function aggregateDates(keys) {
 
-    let done = 0;
-    let eligible = 0;
+    let done=0;
+    let eligible=0;
 
-    for(const key of keys) {
+    keys.forEach(key=>{
 
-        if(key > todayKey()) continue;
+        if(isFuture(key)) return;
 
-        const stats = dayStats(key);
+        const s=dayStats(key);
 
-        done += stats.done;
-        eligible += stats.eligible;
-    }
+        done+=s.done;
+        eligible+=s.eligible;
+    });
 
-    return eligible
-        ? Math.round(done/eligible*100)
-        : 0;
+    return {
+        done,
+        eligible,
+        percentage:eligible
+            ? Math.round(done/eligible*100)
+            : null
+    };
 }
 
-function makeChartGroups() {
+// ==================================================
+// ANALYTICS: COMPLETION TREND
+// ==================================================
 
-    const today = parseDate(todayKey());
+function trendGroups() {
 
-    if(analyticsMode === "daily") {
+    const today=parseDate(todayKey());
 
-        const groups = [];
+    if(analyticsMode==="daily") {
 
-        for(let i=29;i>=0;i--) {
+        // Rolling one calendar month, not a fixed 30 days.
+        const start=shiftMonths(today,-1);
+        const dates=dateRangeKeys(start,today);
 
-            const date = addDays(today,-i);
-            const key = dateKey(date);
-            const stats = dayStats(key);
+        return dates.map(key=>{
 
-            groups.push({
-                label:i%5===0 || i===0
-                    ? formatDate(date,{month:"short",day:"numeric"})
+            const s=aggregateDates([key]);
+            const d=parseDate(key);
+            const day=d.getDate();
+
+            return {
+                label:day===1 || day%5===0 || key===todayKey()
+                    ? formatDate(d,{month:"short",day:"numeric"})
                     : "",
-                value:stats.eligible
-                    ? stats.percentage
-                    : 0,
+                value:s.percentage,
                 title:key
-            });
-        }
-
-        $("chartDescription").textContent =
-            "Daily completion over the last 30 days.";
-
-        return groups;
+            };
+        });
     }
 
-    if(analyticsMode === "weekly") {
+    if(analyticsMode==="weekly") {
 
-        const groups = [];
+        // Rolling four calendar months, grouped into seven-day blocks.
+        const start=shiftMonths(today,-4);
+        const groups=[];
 
-        for(let i=11;i>=0;i--) {
+        for(let d=new Date(start);d<=today;) {
 
-            const start = addDays(today,-(i*7+6));
+            const end=addDays(d,6);
+            const actualEnd=end>today?today:end;
 
-            const keys = Array.from({length:7},(_,j)=>
-                dateKey(addDays(start,j))
-            );
+            const keys=dateRangeKeys(d,actualEnd);
+            const stats=aggregateDates(keys);
 
             groups.push({
-                label:formatDate(start,{month:"short",day:"numeric"}),
-                value:aggregateDates(keys),
-                title:`Week starting ${dateKey(start)}`
+                label:formatDate(d,{month:"short",day:"numeric"}),
+                value:stats.percentage,
+                title:`${dateKey(d)} to ${dateKey(actualEnd)}`
             });
-        }
 
-        $("chartDescription").textContent =
-            "Average completion for each of the last 12 seven-day periods.";
+            d=addDays(d,7);
+        }
 
         return groups;
     }
 
-    const groups = [];
+    // Monthly: trailing twelve calendar months.
+    const start=new Date(today.getFullYear(),today.getMonth()-11,1,12);
+    const groups=[];
 
-    for(let i=11;i>=0;i--) {
+    for(let i=0;i<12;i++) {
 
-        const date = new Date(
-            today.getFullYear(),
-            today.getMonth()-i,
+        const d=new Date(
+            start.getFullYear(),
+            start.getMonth()+i,
             1,
             12
         );
 
-        const year = date.getFullYear();
-        const month = date.getMonth();
-
-        const count = new Date(year,month+1,0).getDate();
-
-        const keys = Array.from({length:count},(_,j)=>
-            dateKey(new Date(year,month,j+1,12))
+        const endOfMonth=new Date(
+            d.getFullYear(),
+            d.getMonth()+1,
+            0,
+            12
         );
 
+        const end=endOfMonth>today?today:endOfMonth;
+
+        const keys=dateRangeKeys(d,end);
+        const stats=aggregateDates(keys);
+
         groups.push({
-            label:formatDate(date,{month:"short"}),
-            value:aggregateDates(keys),
-            title:formatDate(date,{month:"long",year:"numeric"})
+            label:formatDate(d,{month:"short"}),
+            value:stats.percentage,
+            title:formatDate(d,{month:"long",year:"numeric"})
         });
     }
-
-    $("chartDescription").textContent =
-        "Monthly completion for the last 12 calendar months.";
 
     return groups;
 }
 
 function renderTrendChart() {
 
-    const groups = makeChartGroups();
+    const groups=trendGroups();
 
-    $("trendChart").innerHTML = groups.map(group => `
-        <div class="bar-column">
+    $("trendChart").innerHTML=groups.map(g=>{
 
-            <div title="${escapeHTML(group.title)}: ${group.value}%"
-                style="height:${Math.max(group.value,1)}%">
+        const value=g.value===null?0:g.value;
+
+        return `
+            <div class="bar-column">
+                <div style="height:${Math.max(value,1)}%"
+                    title="${escapeHTML(g.title)}: ${g.value===null?"No eligible entries":g.value+"%"}">
+                </div>
             </div>
+        `;
+    }).join("");
 
-        </div>
-    `).join("");
-
-    $("trendLabels").innerHTML = groups.map(group =>
-        `<span>${escapeHTML(group.label)}</span>`
+    $("trendLabels").innerHTML=groups.map(g=>
+        `<span>${escapeHTML(g.label)}</span>`
     ).join("");
+
+    $("chartDescription").textContent=
+        analyticsMode==="daily"
+            ?"Daily performance over the last calendar month."
+        :analyticsMode==="weekly"
+            ?"Weekly performance over the last four calendar months."
+        :"Monthly performance over the last twelve calendar months.";
 }
 
 // ==================================================
-// HABIT ANALYTICS
+// ANALYTICS: INDIVIDUAL HABIT PERFORMANCE
 // ==================================================
 
-function renderHabitAnalysis() {
+function analyticsRange(scope) {
 
-    const container = $("habitAnalysis");
+    const today=parseDate(todayKey());
 
-    const habits = data.habits;
+    if(scope==="month") {
+
+        const start=new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            1,
+            12
+        );
+
+        return dateRangeKeys(start,today);
+    }
+
+    const start=new Date(today.getFullYear(),0,1,12);
+
+    return dateRangeKeys(start,today);
+}
+
+function renderHabitPerformance() {
+
+    const keys=analyticsRange(performanceScope);
+    const container=$("habitAnalysis");
+
+    const habits=data.habits.filter(h=>!h.deleted);
+
+    $("performanceDescription").textContent=
+        performanceScope==="month"
+            ?"Habit completion during the current calendar month."
+            :"Habit completion during the current calendar year.";
 
     if(!habits.length) {
-        container.innerHTML =
-            `<div class="small">Add habits to start generating analytics.</div>`;
+
+        container.innerHTML=
+            `<div class="small">Add habits to begin generating performance data.</div>`;
+
         return;
     }
 
-    container.innerHTML = habits.map(h => {
+    container.innerHTML=habits.map(h=>{
 
-        let done = 0;
-        let eligible = 0;
+        let done=0;
+        let missed=0;
+        let excused=0;
+        let pending=0;
 
-        for(
-            let d=parseDate(h.createdAt);
-            d<=parseDate(todayKey());
-            d=addDays(d,1)
-        ) {
+        keys.forEach(key=>{
 
-            const key = dateKey(d);
+            if(!activeOn(h,key)) return;
 
-            if(!activeOn(h,key)) continue;
+            const status=statusOf(h,key);
 
-            const status = statusOf(h,key);
+            if(status==="done") done++;
+            if(status==="missed") missed++;
+            if(status==="excused") excused++;
+            if(status==="pending") pending++;
+        });
 
-            if(status === "done") {
-                done++;
-                eligible++;
-            } else if(status === "missed") {
-                eligible++;
-            } else if(status === "pending") {
-                eligible++;
-            }
-        }
+        // Excuses are excluded from the performance denominator.
+        const eligible=done+missed+pending;
 
-        const pct = eligible
+        const pct=eligible
             ? Math.round(done/eligible*100)
-            : 0;
+            : null;
 
-        const name = h.name.length>22
-            ? h.name.slice(0,21)+"…"
+        const displayName=h.name.length>20
+            ? h.name.slice(0,19)+"…"
             : h.name;
 
         return `
             <div class="analysis-row">
 
-                <span title="${escapeHTML(h.name)}">
-                    ${escapeHTML(name)}
-                </span>
+                <div>
+                    <span title="${escapeHTML(h.name)}">
+                        ${escapeHTML(displayName)}
+                    </span>
+
+                    <span class="type-label">
+                        ${h.type==="anchor"?"ANCHOR":"FLEX"}
+                    </span>
+                </div>
 
                 <div class="progress">
                     <div class="progress-fill"
-                        style="width:${pct}%">
+                        style="width:${pct===null?0:pct}%">
                     </div>
                 </div>
 
-                <strong>${pct}%</strong>
+                <strong>${pct===null?"—":pct+"%"}</strong>
 
+            </div>
+
+            <div class="small" style="margin-top:-9px">
+                ${done} completed · ${missed} missed · ${excused} excused
             </div>
         `;
     }).join("");
 }
 
 // ==================================================
-// HEATMAP
+// ANALYTICS: MONTHLY / YEARLY HEATMAP
 // ==================================================
+
+function heatmapMonthHTML(year,month) {
+
+    const offset=new Date(year,month,1,12).getDay();
+    const days=new Date(year,month+1,0).getDate();
+
+    let html="";
+
+    for(let i=0;i<offset;i++) {
+        html+=`<div></div>`;
+    }
+
+    for(let day=1;day<=days;day++) {
+
+        const key=dateKey(new Date(year,month,day,12));
+        const s=dayStats(key);
+        const color=tileClass(s);
+
+        const pct=
+            s.percentage===null || !s.hasVisibleProgress
+                ?"—"
+                :s.percentage+"%";
+
+        html+=`
+            <button class="heatmap-day ${color}"
+                data-open-day="${key}"
+                title="${key}: ${pct}">
+                ${day}<br>${pct}
+            </button>
+        `;
+    }
+
+    return `
+        <div class="heatmap-month">
+            ${["S","M","T","W","T","F","S"]
+                .map(d=>`<div class="heatmap-weekday">${d}</div>`)
+                .join("")}
+
+            ${html}
+        </div>
+    `;
+}
 
 function renderHeatmap() {
 
-    const today = parseDate(todayKey());
-    const start = addDays(today,-363);
+    const container=$("heatmapContent");
+    const today=new Date();
 
-    let html = "";
+    if(heatmapScope==="month") {
 
-    for(let d=new Date(start);d<=today;d=addDays(d,1)) {
+        $("heatmapDescription").textContent=
+            "Daily completion for the current month.";
 
-        const key = dateKey(d);
-        const stats = dayStats(key);
+        container.innerHTML=heatmapMonthHTML(
+            today.getFullYear(),
+            today.getMonth()
+        );
 
-        let level = 0;
+        return;
+    }
 
-        if(stats.percentage !== null) {
+    $("heatmapDescription").textContent=
+        "Daily completion across all twelve months of the current year.";
 
-            if(stats.percentage >= 100) level = 4;
-            else if(stats.percentage >= 75) level = 3;
-            else if(stats.percentage >= 50) level = 2;
-            else if(stats.percentage > 0) level = 1;
-        }
+    let html="";
 
-        html += `
-            <div class="heat-cell heat-${level}"
-                title="${key}: ${stats.percentage === null ? "No data" : stats.percentage+"%"}">
+    for(let month=0;month<12;month++) {
+
+        const first=new Date(today.getFullYear(),month,1,12);
+
+        html+=`
+            <div class="mini-month">
+
+                <div class="mini-month-title">
+                    ${formatDate(first,{month:"long"})}
+                </div>
+
+                <div class="mini-weekdays">
+                    ${["S","M","T","W","T","F","S"]
+                        .map(d=>`<span>${d}</span>`).join("")}
+                </div>
+
+                <div class="mini-calendar">
+                    ${miniDaysForHeatmap(today.getFullYear(),month)}
+                </div>
+
             </div>
         `;
     }
 
-    $("heatmap").innerHTML = html;
+    container.innerHTML=`<div class="heatmap-year">${html}</div>`;
+}
+
+function miniDaysForHeatmap(year,month) {
+
+    const offset=new Date(year,month,1,12).getDay();
+    const days=new Date(year,month+1,0).getDate();
+
+    let html="";
+
+    for(let i=0;i<offset;i++) {
+        html+=`<div class="mini-empty"></div>`;
+    }
+
+    for(let day=1;day<=days;day++) {
+
+        const key=dateKey(new Date(year,month,day,12));
+        const s=dayStats(key);
+        const color=tileClass(s);
+
+        const pct=
+            s.percentage===null || !s.hasVisibleProgress
+                ?"—"
+                :s.percentage+"%";
+
+        html+=`
+            <button class="mini-day ${color}"
+                data-open-day="${key}"
+                title="${key}: ${pct}">
+
+                <span class="mini-number">${day}</span>
+                <span class="mini-percent">${pct}</span>
+
+            </button>
+        `;
+    }
+
+    return html;
 }
 
 // ==================================================
-// ANALYTICS DASHBOARD
+// FULL ANALYTICS
 // ==================================================
 
 function renderAnalytics() {
 
-    let done = 0;
-    let eligible = 0;
-    let best = -1;
-    let bestDate = "";
+    let done=0;
+    let eligible=0;
+    let best=-1;
+    let bestDate="";
+    let totalChecks=0;
 
-    const today = parseDate(todayKey());
+    const today=parseDate(todayKey());
 
     for(
         let d=parseDate(MIN_DATE);
@@ -2786,59 +2763,57 @@ function renderAnalytics() {
         d=addDays(d,1)
     ) {
 
-        const key = dateKey(d);
-        const stats = dayStats(key);
+        const key=dateKey(d);
+        const s=dayStats(key);
 
-        done += stats.done;
-        eligible += stats.eligible;
+        done+=s.done;
+        eligible+=s.eligible;
+        totalChecks+=s.done;
 
-        if(
-            stats.eligible &&
-            stats.percentage > best
-        ) {
-            best = stats.percentage;
-            bestDate = key;
+        if(s.eligible && s.percentage>best) {
+            best=s.percentage;
+            bestDate=key;
         }
     }
 
-    $("allTime").textContent =
-        (eligible ? Math.round(done/eligible*100) : 0)+"%";
+    $("allTime").textContent=
+        eligible?Math.round(done/eligible*100)+"%":"—";
 
-    $("habitCount").textContent =
-        data.habits.filter(h=>!h.removedAt).length;
+    $("habitCount").textContent=
+        data.habits.filter(h=>!h.deleted).length;
 
-    $("bestDay").textContent =
-        best < 0 ? "—" : best+"%";
+    $("bestDay").textContent=
+        best<0?"—":best+"%";
 
-    $("bestDayDate").textContent =
+    $("bestDayDate").textContent=
         bestDate
-            ? formatDate(parseDate(bestDate),{
+            ?formatDate(parseDate(bestDate),{
                 month:"short",day:"numeric",year:"numeric"
             })
-            : "No data yet";
+            :"No eligible data yet";
 
-    $("totalChecks").textContent = done;
+    $("totalChecks").textContent=totalChecks;
 
     renderTrendChart();
-    renderHabitAnalysis();
+    renderHabitPerformance();
     renderHeatmap();
 }
 
 // ==================================================
-// RENDERING
+// MAIN RENDER
 // ==================================================
 
 function renderAll() {
 
     renderNavigation();
 
-    $("weekView").hidden = mode !== "week";
-    $("monthView").hidden = mode !== "month";
-    $("yearView").hidden = mode !== "year";
+    $("weekView").hidden=mode!=="week";
+    $("monthView").hidden=mode!=="month";
+    $("yearView").hidden=mode!=="year";
 
-    if(mode === "week") renderWeek();
-    if(mode === "month") renderMonth();
-    if(mode === "year") renderYear();
+    if(mode==="week") renderWeek();
+    if(mode==="month") renderMonth();
+    if(mode==="year") renderYear();
 
     renderDashboard();
 
@@ -2848,24 +2823,44 @@ function renderAll() {
 }
 
 // ==================================================
-// BACKUP AND RESTORE
+// OPEN A DATE FROM CALENDAR
+// ==================================================
+
+function openDay(key) {
+
+    if(!validKey(key)) return;
+
+    selectedDate=parseDate(key);
+
+    document.querySelectorAll("[data-page]").forEach(b=>{
+        b.classList.toggle("active",b.dataset.page==="tracker");
+    });
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.toggle("active",p.id==="tracker");
+    });
+
+    setMode("week");
+}
+
+// ==================================================
+// BACKUP / RESTORE
 // ==================================================
 
 async function exportData() {
 
     await saveQueue.catch(()=>{});
 
-    const blob = new Blob(
+    const blob=new Blob(
         [JSON.stringify(data,null,2)],
         {type:"application/json"}
     );
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
 
-    link.href = url;
-    link.download =
-        "consistency-chart-backup-"+todayKey()+".json";
+    link.href=url;
+    link.download="consistency-chart-backup-"+todayKey()+".json";
 
     link.click();
 
@@ -2876,19 +2871,17 @@ async function importData(file) {
 
     try {
 
-        const imported = JSON.parse(await file.text());
+        const imported=JSON.parse(await file.text());
 
         if(
             !Array.isArray(imported.habits) ||
             !imported.records ||
-            typeof imported.records !== "object"
+            typeof imported.records!=="object"
         ) {
             throw new Error("Invalid backup format");
         }
 
-        if(!confirm(
-            "Restore this backup? Your current tracker data will be replaced."
-        )) {
+        if(!confirm("Restore this backup? Your current tracker data will be replaced.")) {
             return;
         }
 
@@ -2896,7 +2889,7 @@ async function importData(file) {
 
         await saveDatabase();
 
-        $("notes").value = data.notes;
+        $("notes").value=data.notes;
 
         renderAll();
         renderAnalytics();
@@ -2917,63 +2910,57 @@ async function importData(file) {
 
 // Main navigation
 
-document.querySelectorAll("[data-page]").forEach(button => {
+document.querySelectorAll("[data-page]").forEach(button=>{
 
-    button.addEventListener("click",() => {
+    button.addEventListener("click",()=>{
 
-        document.querySelectorAll("[data-page]").forEach(b => {
+        document.querySelectorAll("[data-page]").forEach(b=>{
             b.classList.toggle("active",b===button);
         });
 
-        document.querySelectorAll(".page").forEach(p => {
+        document.querySelectorAll(".page").forEach(p=>{
             p.classList.toggle(
                 "active",
                 p.id===button.dataset.page
             );
         });
 
-        if(button.dataset.page === "analytics") {
+        if(button.dataset.page==="analytics") {
             renderAnalytics();
         }
     });
 });
 
-// Tracker modes
+// Tracker navigation
 
-document.querySelectorAll("[data-mode]").forEach(button => {
+document.querySelectorAll("[data-mode]").forEach(button=>{
 
-    button.addEventListener("click",() => {
+    button.addEventListener("click",()=>{
         setMode(button.dataset.mode);
     });
 });
 
-// Navigation arrows
-
 $("previous").addEventListener("click",()=>navigate(-1));
 $("next").addEventListener("click",()=>navigate(1));
 
-// Today button
+$("todayBtn").addEventListener("click",()=>{
 
-$("todayBtn").addEventListener("click",() => {
-
-    selectedDate = new Date();
+    selectedDate=new Date();
     selectedDate.setHours(12,0,0,0);
 
     renderAll();
 });
 
-// Date selector
+$("jumpDate").addEventListener("change",event=>{
 
-$("jumpDate").addEventListener("change",event => {
+    const value=event.target.value;
 
-    const value = event.target.value;
-
-    if(!value || value < MIN_DATE) {
+    if(!value || value<MIN_DATE) {
         renderNavigation();
         return;
     }
 
-    selectedDate = parseDate(value);
+    selectedDate=parseDate(value);
 
     renderAll();
 });
@@ -2982,147 +2969,149 @@ $("jumpDate").addEventListener("change",event => {
 
 $("addHabitBtn").addEventListener("click",addHabit);
 
-$("newHabit").addEventListener("keydown",event => {
+$("newHabit").addEventListener("keydown",event=>{
 
-    if(event.key === "Enter") {
-        addHabit();
-    }
+    if(event.key==="Enter") addHabit();
 });
 
-// Weekly checklist interactions
+// Weekly table interactions
 
-$("tableBody").addEventListener("click",event => {
+$("tableBody").addEventListener("click",event=>{
 
-    const toggle = event.target.closest('[data-action="toggle"]');
+    const toggle=event.target.closest('[data-action="toggle"]');
 
     if(toggle) {
-
-        toggleStatus(
-            toggle.dataset.habit,
-            toggle.dataset.date
-        );
-
+        toggleStatus(toggle.dataset.habit,toggle.dataset.date);
         return;
     }
 
-    const excuse = event.target.closest('[data-action="excuse"]');
+    const excuse=event.target.closest('[data-action="excuse"]');
 
     if(excuse) {
-
-        openExcuse(
-            excuse.dataset.habit,
-            excuse.dataset.date
-        );
-
+        openExcuse(excuse.dataset.habit,excuse.dataset.date);
         return;
     }
 
-    const remove = event.target.closest("[data-delete]");
+    const remove=event.target.closest("[data-delete]");
 
     if(remove) {
         removeHabit(remove.dataset.delete);
     }
 });
 
-// Habit renaming
+// Rename habits
 
-$("tableBody").addEventListener("focusout",event => {
+$("tableBody").addEventListener("focusout",event=>{
 
-    const input = event.target.closest("[data-rename]");
+    const input=event.target.closest("[data-rename]");
 
     if(!input) return;
 
-    const habit = data.habits.find(h=>
-        h.id === input.dataset.rename
-    );
+    const habit=data.habits.find(h=>h.id===input.dataset.rename);
 
     if(!habit) return;
 
-    const name = input.value.trim();
+    const name=input.value.trim();
 
-    if(name && name !== habit.name) {
+    if(name && name!==habit.name) {
         renameHabit(habit.id,name);
     } else {
-        input.value = habit.name;
+        input.value=habit.name;
     }
 });
 
-$("tableBody").addEventListener("keydown",event => {
+$("tableBody").addEventListener("keydown",event=>{
 
-    if(
-        event.key === "Enter" &&
-        event.target.matches("[data-rename]")
-    ) {
+    if(event.key==="Enter" &&
+        event.target.matches("[data-rename]")) {
         event.target.blur();
     }
 });
 
-// Monthly calendar
+// Main calendar navigation
 
-$("monthCalendar").addEventListener("click",event => {
+$("monthCalendar").addEventListener("click",event=>{
 
-    const button = event.target.closest("[data-open-day]");
+    const button=event.target.closest("[data-open-day]");
 
-    if(button) {
-        openDay(button.dataset.openDay);
-    }
+    if(button) openDay(button.dataset.openDay);
 });
 
-// Yearly calendar
+$("yearGrid").addEventListener("click",event=>{
 
-$("yearGrid").addEventListener("click",event => {
+    const month=event.target.closest("[data-open-month]");
 
-    const monthButton = event.target.closest("[data-open-month]");
+    if(month) {
 
-    if(monthButton) {
-
-        selectedDate = parseDate(monthButton.dataset.openMonth);
+        selectedDate=parseDate(month.dataset.openMonth);
 
         setMode("month");
 
         return;
     }
 
-    const dayButton = event.target.closest("[data-open-day]");
+    const day=event.target.closest("[data-open-day]");
 
-    if(dayButton) {
-        openDay(dayButton.dataset.openDay);
-    }
+    if(day) openDay(day.dataset.openDay);
 });
 
-// Calendar day navigation
+// Analytics: daily / weekly / monthly
 
-function openDay(key) {
+document.querySelectorAll("[data-chart-mode]").forEach(button=>{
 
-    if(!validKey(key)) return;
+    button.addEventListener("click",()=>{
 
-    selectedDate = parseDate(key);
+        analyticsMode=button.dataset.chartMode;
 
-    document.querySelectorAll("[data-page]").forEach(b => {
-        b.classList.toggle("active",b.dataset.page === "tracker");
+        document.querySelectorAll("[data-chart-mode]").forEach(b=>{
+            b.classList.toggle("active",b===button);
+        });
+
+        renderTrendChart();
     });
+});
 
-    document.querySelectorAll(".page").forEach(p => {
-        p.classList.toggle("active",p.id === "tracker");
+// Analytics: performance and heatmap tabs
+
+document.querySelectorAll("[data-scope-group]").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        const group=button.dataset.scopeGroup;
+        const scope=button.dataset.scope;
+
+        document.querySelectorAll(
+            `[data-scope-group="${group}"]`
+        ).forEach(b=>{
+            b.classList.toggle("active",b===button);
+        });
+
+        if(group==="performance") {
+            performanceScope=scope;
+            renderHabitPerformance();
+        }
+
+        if(group==="heatmap") {
+            heatmapScope=scope;
+            renderHeatmap();
+        }
     });
+});
 
-    setMode("week");
-}
+// Analytics heatmap day clicks
 
-// Analytics controls
+$("heatmapContent").addEventListener("click",event=>{
 
-document.querySelectorAll("[data-chart-mode]").forEach(button => {
+    const day=event.target.closest("[data-open-day]");
 
-    button.addEventListener("click",() => {
-        setAnalyticsMode(button.dataset.chartMode);
-    });
+    if(day) openDay(day.dataset.openDay);
 });
 
 // Notes
 
-$("notes").addEventListener("input",() => {
+$("notes").addEventListener("input",()=>{
 
-    data.notes = $("notes").value;
+    data.notes=$("notes").value;
 
     saveDatabase();
 });
@@ -3133,66 +3122,57 @@ $("saveExcuseBtn").addEventListener("click",saveExcuse);
 $("removeExcuseBtn").addEventListener("click",removeExcuse);
 $("cancelExcuseBtn").addEventListener("click",closeExcuse);
 
-$("excuseModal").addEventListener("click",event => {
+$("excuseModal").addEventListener("click",event=>{
 
-    if(event.target === $("excuseModal")) {
-        closeExcuse();
-    }
+    if(event.target===$("excuseModal")) closeExcuse();
 });
 
-document.addEventListener("keydown",event => {
+document.addEventListener("keydown",event=>{
 
-    if(event.key === "Escape") {
-        closeExcuse();
-    }
+    if(event.key==="Escape") closeExcuse();
 });
 
-// Backup and restore
+// Backup / restore
 
 $("backupBtn").addEventListener("click",exportData);
 
-$("restoreBtn").addEventListener("click",() => {
+$("restoreBtn").addEventListener("click",()=>{
     $("restoreFile").click();
 });
 
-$("restoreFile").addEventListener("change",async event => {
+$("restoreFile").addEventListener("change",async event=>{
 
-    const file = event.target.files[0];
+    const file=event.target.files[0];
 
-    if(file) {
-        await importData(file);
-    }
+    if(file) await importData(file);
 
-    event.target.value = "";
+    event.target.value="";
 });
 
 // ==================================================
-// AUTOMATIC MIDNIGHT UPDATE
+// AUTOMATIC MIDNIGHT REFRESH
 // ==================================================
 
 function scheduleMidnightUpdate() {
 
-    const now = new Date();
+    const now=new Date();
 
-    const tomorrow = new Date(now);
+    const tomorrow=new Date(now);
+
     tomorrow.setDate(tomorrow.getDate()+1);
     tomorrow.setHours(0,0,2,0);
 
-    const delay = Math.max(1000,tomorrow-now);
-
-    setTimeout(() => {
+    setTimeout(()=>{
 
         renderAll();
         renderAnalytics();
 
         scheduleMidnightUpdate();
 
-    },delay);
+    },Math.max(1000,tomorrow-now));
 }
 
-// Recalculate when the user returns to the page.
-
-document.addEventListener("visibilitychange",() => {
+document.addEventListener("visibilitychange",()=>{
 
     if(!document.hidden && db) {
         renderAll();
@@ -3201,7 +3181,7 @@ document.addEventListener("visibilitychange",() => {
 });
 
 // ==================================================
-// START
+// START APPLICATION
 // ==================================================
 
 initialize();
